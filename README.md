@@ -86,3 +86,10 @@ The independent test suite passed 86 tests; two public-network probes stayed
 gated. Ten loopback HTTP tests needed a rerun outside the socket-restricted
 sandbox and then passed. Installed discovery/composition ran with isolated imports
 in a fresh Python 3.14 environment using the host revision recorded above.
+
+## Continuous integration
+
+[GitHub Actions](.github/README.md) builds and tests the installed provider bundle
+on Python 3.14, checks formatting/lint/syntax and scans for secrets. The host
+revision is pinned explicitly; public-network tests remain gated. REUSE licence
+audits are available by manual dispatch.

@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2023 Mewbot Developers <mewbot@quicksilver.london>
+#
+# SPDX-License-Identifier: BSD-2-Clause
+
+name: Reuse SPDX Lint
+run-name: "Checking for licensing issues in \"${{ github.ref }}\""
+
+# The repository is not yet REUSE-compliant across the imported provider
+# source, tests and documentation. Keep this check available for
+# explicit audits without failing every PR until that metadata pass is done.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  SPDX-Lint:
+    name: Check Reuse Compliance
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: REUSE Compliance Check
+        uses: fsfe/reuse-action@v3

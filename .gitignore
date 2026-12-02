@@ -17,3 +17,6 @@ htmlcov/
 *.db
 *.zip
 liuxin_provider_codex_handoff*/
+
+# Disposable host checkout used by CI.
+/.ci-host/

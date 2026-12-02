@@ -1,0 +1,3 @@
+# Match LiuXin's Python test/lint toolchain without its application-only extras.
+pytest>=7.4,<10
+ruff==0.16.5

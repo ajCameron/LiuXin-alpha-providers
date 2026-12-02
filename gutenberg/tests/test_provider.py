@@ -14,7 +14,6 @@ from LiuXin_alpha.providers.api import (
     ProviderRecordRef,
 )
 from LiuXin_alpha.providers.registry import ProviderRegistry
-
 from liuxin_provider_gutenberg.catalogue import build_catalogue, parse_record
 from liuxin_provider_gutenberg.plugin import open_provider
 

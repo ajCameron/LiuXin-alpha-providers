@@ -1,0 +1,130 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Provider API v1, passive descriptors and Core preferences used by this import.
+  LIUXIN_HOST_REF: c791c540feb77a48b07a8dc67165df4b6cefa00c
+  LIUXIN_RUN_LIVE_PROVIDER_TESTS: "0"
+  LIUXIN_LIVE_PROVIDER: ""
+  PYTHONPATH: ""
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  packaging:
+    name: Installed Wheels and Provider Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: |
+            requirements-ci.txt
+            */pyproject.toml
+
+      - name: Check out the pinned LiuXin host
+        uses: actions/checkout@v4
+        with:
+          repository: ajCameron/LiuXin-alpha
+          ref: ${{ env.LIUXIN_HOST_REF }}
+          path: .ci-host
+          persist-credentials: false
+
+      - name: Install test tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-ci.txt
+
+      - name: Build the host and all provider wheels
+        shell: bash
+        run: |
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/host-wheels" ./.ci-host
+          for package in gutenberg openlibrary google_books internet_archive wikidata calibre standard; do
+            python -m pip wheel --no-deps --wheel-dir dist "./$package"
+          done
+
+      - name: Install the built bundle
+        shell: bash
+        run: python -m pip install "$RUNNER_TEMP"/host-wheels/*.whl dist/*.whl
+
+      - name: Test installed providers and isolated discovery
+        shell: bash
+        run: |
+          export LIUXIN_PROVIDER_INSTALLED_PYTHON
+          LIUXIN_PROVIDER_INSTALLED_PYTHON="$(command -v python)"
+          python -m pytest -q --junitxml="$RUNNER_TEMP/provider-results.xml"
+
+      - name: Preserve wheels and test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: provider-wheels-and-test-results
+          path: |
+            dist/*.whl
+            ${{ runner.temp }}/provider-results.xml
+          retention-days: 7
+          if-no-files-found: warn
+
+  quality:
+    name: Formatting, Lint and Syntax
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install quality tools
+        run: python -m pip install -r requirements-ci.txt
+      - name: Check formatting and lint
+        run: |
+          ruff format --config ruff.toml --check .
+          ruff check --config ruff.toml .
+      - name: Check Python syntax
+        run: python -m compileall -q gutenberg openlibrary google_books internet_archive wikidata calibre tests
+
+  tests-passed:
+    name: Tests Passed
+    if: ${{ always() }}
+    needs: [packaging, quality]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every test job to succeed
+        shell: bash
+        env:
+          CHECK_RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          read -r -a results <<< "$CHECK_RESULTS"
+          if [ "${#results[@]}" -eq 0 ]; then
+            echo "No required job results were supplied."
+            exit 1
+          fi
+          for result in "${results[@]}"; do
+            if [ "$result" != success ]; then
+              echo "A required job did not succeed: $result"
+              exit 1
+            fi
+          done

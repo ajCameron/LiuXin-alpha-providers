@@ -27,7 +27,6 @@ from LiuXin_alpha.providers.api import (
     ProviderRecordRef,
 )
 from LiuXin_alpha.providers.registry import ProviderRegistry
-
 from liuxin_provider_gutenberg.catalogue import build_catalogue
 from liuxin_provider_gutenberg.cli import fetch
 from liuxin_provider_gutenberg.transport import asset_url, mirror_root, open_response

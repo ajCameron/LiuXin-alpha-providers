@@ -4,7 +4,6 @@ import json
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
-
 from LiuXin_alpha.providers.api import (
     ExternalIdentifier,
     PartialDate,

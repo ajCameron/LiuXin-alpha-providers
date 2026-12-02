@@ -5,7 +5,6 @@ import tarfile
 from xml.sax.saxutils import escape
 
 import pytest
-
 from liuxin_provider_gutenberg.catalogue import build_catalogue
 
 
