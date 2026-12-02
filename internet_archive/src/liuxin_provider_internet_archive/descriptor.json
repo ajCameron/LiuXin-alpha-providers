@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "internet-archive",
+  "fields": {
+    "base_url": {
+      "type": "string",
+      "default": "https://archive.org",
+      "description": "Base url."
+    }
+  },
+  "capabilities": [
+    "get_record",
+    "lookup",
+    "search",
+    "assets",
+    "open_asset",
+    "remote"
+  ]
+}

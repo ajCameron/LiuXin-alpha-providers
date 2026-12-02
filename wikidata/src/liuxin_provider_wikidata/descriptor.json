@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "wikidata",
+  "fields": {
+    "base_url": {
+      "type": "string",
+      "default": "https://www.wikidata.org/w/api.php",
+      "description": "Base url."
+    },
+    "sparql_url": {
+      "type": "string",
+      "default": "https://query.wikidata.org/sparql",
+      "description": "Sparql url."
+    },
+    "language": {
+      "type": "string",
+      "default": "en",
+      "description": "Language."
+    }
+  },
+  "capabilities": [
+    "get_record",
+    "lookup",
+    "search",
+    "remote"
+  ]
+}

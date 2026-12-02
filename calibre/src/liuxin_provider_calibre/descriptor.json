@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "calibre",
+  "fields": {
+    "root": {
+      "type": "string",
+      "required": true,
+      "description": "Read-only Calibre library root."
+    },
+    "mode": {
+      "type": "string",
+      "default": "database",
+      "enum": [
+        "database",
+        "opf"
+      ],
+      "description": "Mode."
+    }
+  },
+  "capabilities": [
+    "get_record",
+    "lookup",
+    "search",
+    "enumerate_records",
+    "assets",
+    "open_asset",
+    "refresh"
+  ]
+}

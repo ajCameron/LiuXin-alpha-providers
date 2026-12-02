@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "google-books",
+  "fields": {
+    "base_url": {
+      "type": "string",
+      "default": "https://www.googleapis.com/books/v1",
+      "description": "Base url."
+    },
+    "api_key_env": {
+      "type": "string",
+      "required": true,
+      "secret_reference": true,
+      "description": "Api key env."
+    },
+    "asset_origins": {
+      "type": "array",
+      "default": [
+        "https://books.google.com",
+        "https://books.googleusercontent.com"
+      ],
+      "description": "Asset origins."
+    }
+  },
+  "capabilities": [
+    "get_record",
+    "lookup",
+    "search",
+    "assets",
+    "open_asset",
+    "remote"
+  ]
+}

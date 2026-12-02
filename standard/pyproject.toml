@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "liuxin-providers-standard"
+version = "0.1.0"
+requires-python = ">=3.14"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+readme = "README.md"
+dependencies = ["liuxin-alpha>=0.0.0", "liuxin-provider-gutenberg==0.1.0", "liuxin-provider-openlibrary==0.1.0", "liuxin-provider-google-books==0.1.0", "liuxin-provider-internet-archive==0.1.0", "liuxin-provider-wikidata==0.1.0", "liuxin-provider-calibre==0.1.0"]
+[tool.setuptools]
+packages = []

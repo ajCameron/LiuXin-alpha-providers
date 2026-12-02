@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "liuxin-provider-gutenberg"
+version = "0.1.0"
+description = "An independently installable Project Gutenberg provider for LiuXin"
+requires-python = ">=3.14"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+readme = "README.md"
+dependencies = ["liuxin-alpha>=0.0.0"]
+
+[project.entry-points."liuxin.providers"]
+gutenberg = "liuxin_provider_gutenberg.plugin:plugin"
+
+[project.scripts]
+liuxin-gutenberg = "liuxin_provider_gutenberg.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+liuxin_provider_gutenberg = ["py.typed", "descriptor.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live_provider: explicitly opted-in, bounded requests to a configured mirror"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+
+[project.entry-points."liuxin.provider_descriptors"]
+gutenberg = "liuxin_provider_gutenberg:descriptor.json"

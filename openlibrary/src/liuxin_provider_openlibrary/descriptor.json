@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "openlibrary",
+  "fields": {
+    "base_url": {
+      "type": "string",
+      "default": "https://openlibrary.org",
+      "description": "Base url."
+    },
+    "covers_url": {
+      "type": "string",
+      "default": "https://covers.openlibrary.org",
+      "description": "Covers url."
+    }
+  },
+  "capabilities": [
+    "get_record",
+    "lookup",
+    "search",
+    "assets",
+    "open_asset",
+    "remote"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "gutenberg",
+  "fields": {
+    "rdf_archive": {
+      "type": "string",
+      "required": true,
+      "description": "Local Gutenberg RDF archive to import."
+    },
+    "main_mirror": {
+      "type": "string",
+      "description": "Main mirror."
+    },
+    "generated_mirror": {
+      "type": "string",
+      "description": "Generated mirror."
+    },
+    "timeout": {
+      "type": "number",
+      "default": 30,
+      "minimum": 0.001,
+      "description": "Timeout.",
+      "application_default": "network_timeout",
+      "operation_override": true
+    }
+  },
+  "capabilities": [
+    "get_record",
+    "lookup",
+    "search",
+    "enumerate_records",
+    "assets",
+    "open_asset",
+    "refresh"
+  ],
+  "conditional_capabilities": {
+    "open_asset": "Requires a configured mirror."
+  },
+  "application_keys": [
+    "network_timeout"
+  ]
+}
