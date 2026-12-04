@@ -37,6 +37,9 @@ def main(directory):
         "bnf",
         "loc-catalogue",
         "hathitrust",
+        "isfdb",
+        "crossref",
+        "openalex",
     }
     before = {name for name in sys.modules if name.startswith("liuxin_provider_")}
     discovered = installed_provider_plugins()
@@ -103,10 +106,15 @@ def main(directory):
         ProviderConfiguration("bnf", "bnf", {}),
         ProviderConfiguration("loc-catalogue", "lc", {}),
         ProviderConfiguration("hathitrust", "ht", {}),
+        ProviderConfiguration("isfdb", "isfdb", {}),
+        ProviderConfiguration("crossref", "cr", {}),
+        ProviderConfiguration(
+            "openalex", "oa", {"api_key": "synthetic-installation-test-key"}
+        ),
     ]
     with open_provider_plugins(configurations) as providers:
         registry = ProviderRegistry(providers)
-        assert len(registry.descriptions()) == 14
+        assert len(registry.descriptions()) == 17
         first = registry.enumerate_records("first").items[0]
         second = registry.enumerate_records("second").items[0]
         assert first.ref != second.ref
@@ -123,6 +131,9 @@ def main(directory):
         "liuxin-provider-loc-names",
         "liuxin-provider-library-catalogues",
         "liuxin-provider-hathitrust",
+        "liuxin-provider-isfdb",
+        "liuxin-provider-crossref",
+        "liuxin-provider-openalex",
         "liuxin-providers-standard",
     ):
         info = metadata.distribution(distribution)
@@ -136,7 +147,7 @@ def main(directory):
         json.dumps(
             {
                 "contributions": sorted(expected),
-                "configured_instances": 14,
+                "configured_instances": 17,
                 "network_requests": 0,
             }
         )

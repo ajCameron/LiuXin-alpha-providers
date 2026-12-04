@@ -4,7 +4,7 @@
 (with native local-file and OPDS adapters), plus independently packaged Gutenberg,
 Open Library, Google Books, Internet Archive, Wikidata, read-only calibre, Library
 of Congress name authority, national library catalogue (DNB, BnF, Library of
-Congress) and HathiTrust providers. Installation registers entry points; opening sources is explicit.
+Congress), HathiTrust, ISFDB, Crossref and OpenAlex providers. Installation registers entry points; opening sources is explicit.
 
 Build the host wheel from the sibling LiuXin checkout and each plugin wheel
 from this repository, then install the bundle from that wheel directory:

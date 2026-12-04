@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "crossref",
+  "fields": {
+    "base_url": {
+      "type": "string",
+      "default": "https://api.crossref.org",
+      "description": "Base url of the Crossref REST API."
+    },
+    "mailto": {
+      "type": "string",
+      "description": "Optional contact email for Crossref's polite pool; sent with every request. Leave unset to use the public pool."
+    }
+  },
+  "capabilities": [
+    "get_record",
+    "lookup",
+    "search",
+    "remote"
+  ]
+}

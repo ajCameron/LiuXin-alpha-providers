@@ -28,5 +28,5 @@ def test_installed_bundle_without_source_path(tmp_path):
     )
     assert result.returncode == 0, result.stderr
     report = json.loads(result.stdout)
-    assert len(report["contributions"]) == 13
-    assert report["configured_instances"] == 14
+    assert len(report["contributions"]) == 16
+    assert report["configured_instances"] == 17

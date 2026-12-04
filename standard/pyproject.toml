@@ -8,6 +8,6 @@ requires-python = ">=3.14"
 license = "GPL-3.0-only"
 license-files = ["LICENSE"]
 readme = "README.md"
-dependencies = ["liuxin-alpha>=0.0.0", "liuxin-provider-gutenberg==0.1.0", "liuxin-provider-openlibrary==0.1.0", "liuxin-provider-google-books==0.1.0", "liuxin-provider-internet-archive==0.1.0", "liuxin-provider-wikidata==0.1.0", "liuxin-provider-calibre==0.1.0", "liuxin-provider-loc-names==0.1.0", "liuxin-provider-library-catalogues==0.1.0", "liuxin-provider-hathitrust==0.1.0"]
+dependencies = ["liuxin-alpha>=0.0.0", "liuxin-provider-gutenberg==0.1.0", "liuxin-provider-openlibrary==0.1.0", "liuxin-provider-google-books==0.1.0", "liuxin-provider-internet-archive==0.1.0", "liuxin-provider-wikidata==0.1.0", "liuxin-provider-calibre==0.1.0", "liuxin-provider-loc-names==0.1.0", "liuxin-provider-library-catalogues==0.1.0", "liuxin-provider-hathitrust==0.1.0", "liuxin-provider-isfdb==0.1.0", "liuxin-provider-crossref==0.1.0", "liuxin-provider-openalex==0.1.0"]
 [tool.setuptools]
 packages = []

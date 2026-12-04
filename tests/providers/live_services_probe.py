@@ -23,6 +23,9 @@ SERVICES = {
     "bnf",
     "loc_catalogue",
     "hathitrust",
+    "isfdb",
+    "crossref",
+    "openalex",
 }
 # Services packaged together: selection -> (package suffix, provider class).
 PACKAGED = {
@@ -30,8 +33,8 @@ PACKAGED = {
     "bnf": ("library_catalogues", "BnFProvider"),
     "loc_catalogue": ("library_catalogues", "LoCCatalogueProvider"),
 }
-# HathiTrust has no search; look up the OCLC number its API documentation uses.
-LOOKUP = {"hathitrust": ("oclc", "424023")}
+# Lookup-only services use identifiers from their own API documentation.
+LOOKUP = {"hathitrust": ("oclc", "424023"), "isfdb": ("isbn", "0439176832")}
 
 
 def run(directory: Path) -> dict:
@@ -56,6 +59,9 @@ def run(directory: Path) -> dict:
         if not key:
             raise RuntimeError("Opted-in Google probe requires its API key.")
         options["api_key"] = key
+    if service == "openalex" and os.environ.get("LIUXIN_LIVE_OPENALEX_KEY"):
+        # Optional: without a key the probe uses OpenAlex's keyless allowance.
+        options["api_key"] = os.environ["LIUXIN_LIVE_OPENALEX_KEY"]
     if service == "opds":
         from LiuXin_alpha.providers.opds import OPDSProvider
 

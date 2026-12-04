@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "liuxin-provider-isfdb"
+version = "0.1.0"
+description = "ISFDB publication Provider for LiuXin"
+requires-python = ">=3.14"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+readme = "README.md"
+dependencies = ["liuxin-alpha>=0.0.0"]
+
+[project.entry-points."liuxin.providers"]
+isfdb = "liuxin_provider_isfdb.plugin:plugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+liuxin_provider_isfdb = ["py.typed", "descriptor.json"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+
+[project.entry-points."liuxin.provider_descriptors"]
+isfdb = "liuxin_provider_isfdb:descriptor.json"

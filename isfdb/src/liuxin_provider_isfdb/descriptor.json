@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "isfdb",
+  "fields": {
+    "base_url": {
+      "type": "string",
+      "default": "https://www.isfdb.org/cgi-bin/rest",
+      "description": "Base url of the ISFDB Web API."
+    }
+  },
+  "capabilities": [
+    "get_record",
+    "lookup",
+    "remote"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "openalex",
+  "fields": {
+    "base_url": {
+      "type": "string",
+      "default": "https://api.openalex.org",
+      "description": "Base url of the OpenAlex API."
+    },
+    "api_key_env": {
+      "type": "string",
+      "secret_reference": true,
+      "description": "Environment variable holding an optional OpenAlex API key. Without one, list and search requests share OpenAlex's small keyless allowance."
+    }
+  },
+  "capabilities": [
+    "get_record",
+    "lookup",
+    "search",
+    "remote"
+  ]
+}
