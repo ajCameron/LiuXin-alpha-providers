@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "hathitrust",
+  "fields": {
+    "base_url": {
+      "type": "string",
+      "default": "https://catalog.hathitrust.org/api/volumes",
+      "description": "Base url of the HathiTrust Bibliographic API."
+    }
+  },
+  "capabilities": [
+    "get_record",
+    "lookup",
+    "remote"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "loc-names",
+  "fields": {
+    "base_url": {
+      "type": "string",
+      "default": "https://id.loc.gov",
+      "description": "Base url of the LC Linked Data Service."
+    },
+    "rdftype": {
+      "type": "string",
+      "description": "Optional MADS/RDF type for search, such as PersonalName."
+    }
+  },
+  "capabilities": [
+    "get_record",
+    "lookup",
+    "search",
+    "remote"
+  ]
+}

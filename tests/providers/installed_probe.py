@@ -32,6 +32,11 @@ def main(directory):
         "internet-archive",
         "wikidata",
         "calibre",
+        "loc-names",
+        "dnb",
+        "bnf",
+        "loc-catalogue",
+        "hathitrust",
     }
     before = {name for name in sys.modules if name.startswith("liuxin_provider_")}
     discovered = installed_provider_plugins()
@@ -93,10 +98,15 @@ def main(directory):
         ),
         ProviderConfiguration("internet-archive", "ia", {}),
         ProviderConfiguration("wikidata", "wd", {}),
+        ProviderConfiguration("loc-names", "lcnaf", {}),
+        ProviderConfiguration("dnb", "dnb", {}),
+        ProviderConfiguration("bnf", "bnf", {}),
+        ProviderConfiguration("loc-catalogue", "lc", {}),
+        ProviderConfiguration("hathitrust", "ht", {}),
     ]
     with open_provider_plugins(configurations) as providers:
         registry = ProviderRegistry(providers)
-        assert len(registry.descriptions()) == 9
+        assert len(registry.descriptions()) == 14
         first = registry.enumerate_records("first").items[0]
         second = registry.enumerate_records("second").items[0]
         assert first.ref != second.ref
@@ -110,6 +120,9 @@ def main(directory):
         "liuxin-provider-internet-archive",
         "liuxin-provider-wikidata",
         "liuxin-provider-calibre",
+        "liuxin-provider-loc-names",
+        "liuxin-provider-library-catalogues",
+        "liuxin-provider-hathitrust",
         "liuxin-providers-standard",
     ):
         info = metadata.distribution(distribution)
@@ -123,7 +136,7 @@ def main(directory):
         json.dumps(
             {
                 "contributions": sorted(expected),
-                "configured_instances": 9,
+                "configured_instances": 14,
                 "network_requests": 0,
             }
         )
