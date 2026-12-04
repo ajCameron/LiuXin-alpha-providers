@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "dnb",
+  "fields": {
+    "base_url": {
+      "type": "string",
+      "default": "https://services.dnb.de/sru/dnb",
+      "description": "SRU endpoint of the DNB catalogue."
+    }
+  },
+  "capabilities": [
+    "get_record",
+    "lookup",
+    "search",
+    "remote"
+  ]
+}

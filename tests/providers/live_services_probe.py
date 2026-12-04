@@ -12,7 +12,26 @@ REQUEST_LIMIT = 5
 PROCESS_TIMEOUT = 75
 METADATA_LIMIT = 512 * 1024
 ASSET_LIMIT = 128 * 1024
-SERVICES = {"openlibrary", "google_books", "internet_archive", "wikidata", "opds"}
+SERVICES = {
+    "openlibrary",
+    "google_books",
+    "internet_archive",
+    "wikidata",
+    "opds",
+    "loc_names",
+    "dnb",
+    "bnf",
+    "loc_catalogue",
+    "hathitrust",
+}
+# Services packaged together: selection -> (package suffix, provider class).
+PACKAGED = {
+    "dnb": ("library_catalogues", "DNBProvider"),
+    "bnf": ("library_catalogues", "BnFProvider"),
+    "loc_catalogue": ("library_catalogues", "LoCCatalogueProvider"),
+}
+# HathiTrust has no search; look up the OCLC number its API documentation uses.
+LOOKUP = {"hathitrust": ("oclc", "424023")}
 
 
 def run(directory: Path) -> dict:
@@ -47,18 +66,23 @@ def run(directory: Path) -> dict:
             "live", {"url": url, "state_path": str(directory / "opds.sqlite")}
         )
     else:
-        provider = importlib.import_module(
-            "liuxin_provider_" + service + ".provider"
-        ).Provider("live", options)
+        package, name = PACKAGED.get(service, (service, "Provider"))
+        module = importlib.import_module("liuxin_provider_" + package + ".provider")
+        provider = getattr(module, name)("live", options)
     provider.client.timeout = 8
     provider.client.max_bytes = METADATA_LIMIT
     registry = ProviderRegistry([provider])
     try:
-        page = (
-            registry.browse("live", limit=1)
-            if service == "opds"
-            else registry.search("live", "Pride and Prejudice", limit=1)
-        )
+        if service == "opds":
+            page = registry.browse("live", limit=1)
+        elif service in LOOKUP:
+            from LiuXin_alpha.providers.api import ExternalIdentifier
+
+            page = registry.lookup(
+                "live", ExternalIdentifier(*LOOKUP[service]), limit=1
+            )
+        else:
+            page = registry.search("live", "Pride and Prejudice", limit=1)
         if not page.items:
             raise RuntimeError("Live source returned no smoke-test record.")
         record = registry.get_record(page.items[0].ref)

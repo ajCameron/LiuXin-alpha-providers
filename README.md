@@ -13,7 +13,10 @@ registers contributions; opening a configured source is an explicit operation.
 | [internet_archive](internet_archive/README.md) | Internet Archive text-item metadata and public file advertisements |
 | [wikidata](wikidata/README.md) | Wikidata bibliographic entities, identifiers and statements |
 | [calibre](calibre/README.md) | Read-only calibre library snapshots and selected source files |
-| [standard](standard/README.md) | Metapackage installing all six providers and the LiuXin host |
+| [loc_names](loc_names/README.md) | Library of Congress name authorities (id.loc.gov): authorised and variant names, dates, cross-links |
+| [library_catalogues](library_catalogues/README.md) | DNB, BnF and Library of Congress catalogues over SRU, as three contributions |
+| [hathitrust](hathitrust/README.md) | HathiTrust catalogue records by identifier, with each volume's rights |
+| [standard](standard/README.md) | Metapackage installing all nine provider packages and the LiuXin host |
 
 The native local-file and OPDS adapters remain in LiuXin itself. This repository
 does not contain the host, its public Provider API or its compatibility readers.
@@ -30,7 +33,7 @@ From this repository's root:
 
 ```sh
 python -m pip install -e ../LiuXin-alpha
-python -m pip install -e './gutenberg[test]' -e ./openlibrary -e ./google_books -e ./internet_archive -e ./wikidata -e ./calibre -e ./standard
+python -m pip install -e './gutenberg[test]' -e ./openlibrary -e ./google_books -e ./internet_archive -e ./wikidata -e ./calibre -e ./loc_names -e ./library_catalogues -e ./hathitrust -e ./standard
 python -m pytest -q
 ```
 
@@ -53,16 +56,17 @@ probes remain gated by explicit environment switches; see the
 [service probe](tests/providers/test_live_services.py). No live service access is
 needed for this relocation or its verification.
 
-To check the built bundle, install the host wheel and all seven provider/bundle
+To check the built bundle, install the host wheel and all ten provider/bundle
 wheels into a fresh environment, then point the test runner at its interpreter:
 
 ```sh
 LIUXIN_PROVIDER_INSTALLED_PYTHON=/path/to/clean-environment/bin/python python -m pytest -q tests/providers/test_distributions.py
 ```
 
-That probe runs with isolated Python imports, discovers all eight contributions
-(six packages plus the two host adapters), opens nine configured instances and
-checks that discovery performs no network requests. Core/job recovery and calibre
+That probe runs with isolated Python imports, discovers all thirteen contributions
+(nine packages, one of which contributes three catalogues, plus the two host
+adapters), opens fourteen configured instances and checks that discovery performs
+no network requests. Core/job recovery and calibre
 snapshot integration tests continue to live in the host repository.
 
 ## Origin and licence

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "bnf",
+  "fields": {
+    "base_url": {
+      "type": "string",
+      "default": "https://catalogue.bnf.fr/api/SRU",
+      "description": "SRU endpoint of the BnF general catalogue."
+    }
+  },
+  "capabilities": [
+    "get_record",
+    "lookup",
+    "search",
+    "remote"
+  ]
+}
