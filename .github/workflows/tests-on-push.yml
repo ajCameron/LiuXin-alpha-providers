@@ -56,7 +56,7 @@ jobs:
         shell: bash
         run: |
           python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/host-wheels" ./.ci-host
-          for package in gutenberg openlibrary google_books internet_archive wikidata calibre loc_names library_catalogues hathitrust standard; do
+          for package in gutenberg openlibrary google_books internet_archive wikidata calibre loc_names library_catalogues hathitrust isfdb crossref openalex standard; do
             python -m pip wheel --no-deps --wheel-dir dist "./$package"
           done
 
@@ -103,7 +103,7 @@ jobs:
           ruff format --config ruff.toml --check .
           ruff check --config ruff.toml .
       - name: Check Python syntax
-        run: python -m compileall -q gutenberg openlibrary google_books internet_archive wikidata calibre loc_names library_catalogues hathitrust tests
+        run: python -m compileall -q gutenberg openlibrary google_books internet_archive wikidata calibre loc_names library_catalogues hathitrust isfdb crossref openalex tests
 
   tests-passed:
     name: Tests Passed
