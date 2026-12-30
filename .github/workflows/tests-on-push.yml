@@ -42,7 +42,7 @@ jobs:
       - name: Install pinned test ownership helper
         uses: ./.github/actions/testing-helper
         with:
-          revision: 9b57712581d7380a94ab42cbdd8f4569fec5ea04
+          revision: c2b1d5b3b25c6ba933f702d50c696f86a7f8d070
       - name: Check out the pinned LiuXin host
         uses: actions/checkout@v4
         with:
