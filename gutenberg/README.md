@@ -179,3 +179,11 @@ workers retain the captured timeout, profile and configuration revision. Standal
 explicit options retain the 30-second default and cannot persist preference edits.
 The example uses `plugins.preferences` contracts and does not import Core assembly
 or a global application preference store.
+
+## Test cleanup
+
+Install the pinned `liuxin-testing` helper wheel (or the sibling LiuXin-testing
+checkout with its `pytest` extra) into the test interpreter, then install
+`requirements-testing.txt`. Both nested and repository-root pytest runs load its
+cleanup plugin explicitly. Prefer `python -m liuxin_testing run -- python -m pytest`
+for worker supervision as well as scratch ownership.

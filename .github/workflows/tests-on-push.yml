@@ -39,6 +39,10 @@ jobs:
             requirements-ci.txt
             */pyproject.toml
 
+      - name: Install pinned test ownership helper
+        uses: ./.github/actions/testing-helper
+        with:
+          revision: af5c63bef06d480c896d8176db50679a0001ccf8
       - name: Check out the pinned LiuXin host
         uses: actions/checkout@v4
         with:
@@ -69,7 +73,7 @@ jobs:
         run: |
           export LIUXIN_PROVIDER_INSTALLED_PYTHON
           LIUXIN_PROVIDER_INSTALLED_PYTHON="$(command -v python)"
-          python -m pytest -q --junitxml="$RUNNER_TEMP/provider-results.xml"
+          python -m liuxin_testing run -- python -m pytest -q --junitxml="$RUNNER_TEMP/provider-results.xml"
 
       - name: Preserve wheels and test results
         if: always()

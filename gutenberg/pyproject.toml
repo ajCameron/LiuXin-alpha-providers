@@ -28,6 +28,9 @@ where = ["src"]
 liuxin_provider_gutenberg = ["py.typed", "descriptor.json"]
 
 [tool.pytest.ini_options]
+addopts = "-p liuxin_testing.pytest_plugin"
+tmp_path_retention_policy = "none"
+tmp_path_retention_count = 0
 testpaths = ["tests"]
 markers = ["live_provider: explicitly opted-in, bounded requests to a configured mirror"]
 
